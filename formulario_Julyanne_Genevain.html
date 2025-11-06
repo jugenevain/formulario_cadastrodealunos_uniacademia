@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="redeverb.png">
+    <title>Formulário UniAcademia</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #000;
+            border-bottom: 4px solid #d32f2f; 
+            padding-bottom: 15px;
+        }
+        fieldset {
+            background-color: #fff;
+            border: 1px solid #4a90e2; 
+            border-radius: 8px;
+            margin-bottom: 25px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        }
+
+        legend {
+            font-weight: bold;
+            background-color: #d32f2f;
+            color: white;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-size: 1.1em;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #444;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="url"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #4a90e2;
+            outline: none;
+        }
+        .inline-field {
+            display: inline-block;
+            margin-right: 20px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        .btn-enviar {
+            background-color: #4a90e2; 
+            color: white;
+        }
+        .btn-enviar:hover {
+            background-color: #357abd;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+        .btn-limpar {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .btn-limpar:hover {
+            background-color: #d32f2f;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cadastro de Alunos - UniAcademia</h1>
+
+    <form action="#" method="post">
+
+        <fieldset>
+            <legend>1. Dados Pessoais</legend>
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required placeholder="Digite seu primeiro nome">
+
+            <label for="sobrenome">Sobrenome:</label>
+            <input type="text" id="sobrenome" name="sobrenome" required placeholder="Digite seu sobrenome">
+
+            <label for="nascimento">Data de Nascimento:</label>
+            <input type="date" id="nascimento" name="nascimento" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required placeholder="exemplo@uniacademia.edu.br">
+
+            <label for="telefone">Telefone:</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(xx) xxxxx-xxxx">
+
+            <label>Sexo:</label>
+            <label class="inline-field">
+                <input type="radio" name="sexo" value="masculino" required> Masculino
+            </label>
+            <label class="inline-field">
+                <input type="radio" name="sexo" value="feminino"> Feminino
+            </label>
+            <label class="inline-field">
+                <input type="radio" name="sexo" value="outro"> Outro
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Endereço</legend>
+
+            <label for="rua">Rua:</label>
+            <input type="text" id="rua" name="rua" required placeholder="Nome da rua ou avenida">
+
+            <label for="numero">Número:</label>
+            <input type="text" id="numero" name="numero" required placeholder="Nº">
+
+            <label for="complemento">Complemento:</label>
+            <input type="text" id="complemento" name="complemento" placeholder="Apto, Bloco, Fundos (Opcional)">
+
+            <label for="bairro">Bairro:</label>
+            <input type="text" id="bairro" name="bairro" required placeholder="Seu bairro">
+
+            <label for="estado">Estado:</label>
+            <select id="estado" name="estado" required>
+                <option value="">Selecione seu estado...</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="SP">São Paulo</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="OUTRO">Outro</option>
+            </select>
+
+            <label for="cidade">Cidade:</label>
+            <input type="text" id="cidade" name="cidade" required placeholder="Sua cidade">
+
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Preferências</legend>
+            <p>Selecione seus interesses:</p>
+            
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="jogos"> Jogos
+            </label>
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="novela"> Novela
+            </label>
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="noticias"> Notícias
+            </label>
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="filmes"> Filmes
+            </label>
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="esportes"> Esportes
+            </label>
+            <label class="inline-field">
+                <input type="checkbox" name="interesses" value="musica"> Música
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>4. Dados Acadêmicos</legend> <label for="curso">Curso:</label>
+            <input type="text" id="curso" name="curso" required placeholder="Qual o seu curso?">
+
+            <label for="periodo">Período Atual:</label>
+            <select id="periodo" name="periodo" required>
+                <option value="">Selecione...</option>
+                <option value="1">1º Período</option>
+                <option value="2">2º Período</option>
+                <option value="3">3º Período</option>
+                <option value="4">4º Período</option>
+                <option value="5">5º Período</option>
+                <option value="6">6º Período</option>
+                <option value="7">7º Período</option>
+                <option value="8">8º Período</option>
+                 </select>
+
+            <label>Turno:</label>
+            <label class="inline-field">
+                <input type="radio" name="turno" value="diurno" required> Diurno
+            </label>
+            <label class="inline-field">
+                <input type="radio" name="turno" value="noturno"> Noturno
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. Rede Social</legend>
+            
+            <label for="redesocial">Link da sua rede social mais ultilizada:</label>
+            <input type="url" id="redesocial" name="redesocial" placeholder="https://instagram.com/seu_perfil">
+        </fieldset>
+
+        <fieldset>
+            <legend>6. Opinião</legend>
+            <label for="opiniao">Deixe sua opinião, sugestões ou comentários sobre a UniAcademia:</label>
+            <textarea id="opiniao" name="opiniao" rows="5" placeholder="Digite aqui sua mensagem..."></textarea>
+        </fieldset>
+
+        <div class="botoes">
+            <button type="submit" class="btn-enviar">Enviar Cadastro</button>
+            <button type="reset" class="btn-limpar">Limpar Campos</button>
+        </div>
+
+        </form>
+
+</body>
+</html>
